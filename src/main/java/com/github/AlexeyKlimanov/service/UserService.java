@@ -13,6 +13,8 @@ import com.github.AlexeyKlimanov.exception.EmailAlreadyExistsException;
 import com.github.AlexeyKlimanov.repository.UserRepository;
 import com.github.AlexeyKlimanov.repository.UserSpecification;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
 @Transactional
 public class UserService {
@@ -39,5 +41,21 @@ public class UserService {
     public List<User> search(String name, String email, Integer age){
         Specification<User> spec = UserSpecification.searchUsers(name, email, age);
         return userRepository.findAll(spec);
+    }
+
+    public User updateUser(Long id, String name, String email, Integer age){
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Пользователь с id " + id + " не найден"));
+
+        userRepository.findByEmail(email).ifPresent(existing -> {
+            if(!existing.getId().equals(id)){
+                throw new EmailAlreadyExistsException(email);
+            }
+        });
+
+        user.setName(name);
+        user.setEmail(email);
+        user.setAge(age);
+        return user;
     }
 }
