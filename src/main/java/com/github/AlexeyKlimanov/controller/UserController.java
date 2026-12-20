@@ -9,6 +9,8 @@ import com.github.AlexeyKlimanov.dto.UserRequest;
 import com.github.AlexeyKlimanov.entity.User;
 import com.github.AlexeyKlimanov.service.UserService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -19,7 +21,7 @@ public class UserController {
     }
 
     @PostMapping
-    public User create(@RequestBody UserRequest userRequest){
+    public User create(@Valid @RequestBody UserRequest userRequest){
         return userService.createUser(userRequest);
     }
 }
