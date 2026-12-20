@@ -33,6 +33,16 @@ public class UserController {
         return userService.createUser(userRequest);
     }
 
+    @GetMapping("/{id}")
+    public User getById(@PathVariable Long id) {
+        return userService.getById(id);
+    }
+
+    @GetMapping
+    public List<User> getAll() {
+        return userService.getAll();
+    }
+
     @GetMapping("/search")
     public List<User> search(
             @RequestParam(required = false) String name,

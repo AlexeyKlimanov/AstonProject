@@ -38,6 +38,17 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
+    public User getById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Пользователь с id " + id + " не найден"));
+    }
+
+    @Transactional(readOnly = true)
+    public List<User> getAll() {
+        return userRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
     public List<User> search(String name, String email, Integer age){
         Specification<User> spec = UserSpecification.searchUsers(name, email, age);
         return userRepository.findAll(spec);
