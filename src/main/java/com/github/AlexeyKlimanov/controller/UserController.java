@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.github.AlexeyKlimanov.dto.UserRequest;
-import com.github.AlexeyKlimanov.entity.User;
+import com.github.AlexeyKlimanov.dto.UserResponse;
 import com.github.AlexeyKlimanov.service.UserService;
 
 import jakarta.validation.Valid;
@@ -29,22 +29,22 @@ public class UserController {
     }
 
     @PostMapping
-    public User create(@Valid @RequestBody UserRequest userRequest){
+    public UserResponse create(@Valid @RequestBody UserRequest userRequest){
         return userService.createUser(userRequest);
     }
 
     @GetMapping("/{id}")
-    public User getById(@PathVariable Long id) {
+    public UserResponse getById(@PathVariable Long id) {
         return userService.getById(id);
     }
 
     @GetMapping
-    public List<User> getAll() {
+    public List<UserResponse> getAll() {
         return userService.getAll();
     }
 
     @GetMapping("/search")
-    public List<User> search(
+    public List<UserResponse> search(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String email,
             @RequestParam(required = false) Integer age){
@@ -52,7 +52,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public User update(@PathVariable Long id,
+    public UserResponse update(@PathVariable Long id,
                        @Valid @RequestBody UserRequest request){
         return userService.updateUser(id, request.name(), request.email(), request.age());
     }
