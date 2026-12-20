@@ -1,8 +1,12 @@
 package com.github.AlexeyKlimanov.controller;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.github.AlexeyKlimanov.dto.UserRequest;
@@ -23,5 +27,13 @@ public class UserController {
     @PostMapping
     public User create(@Valid @RequestBody UserRequest userRequest){
         return userService.createUser(userRequest);
+    }
+
+    @GetMapping("/search")
+    public List<User> search(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) Integer age){
+        return userService.search(name, email, age);
     }
 }
