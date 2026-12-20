@@ -58,4 +58,10 @@ public class UserService {
         user.setAge(age);
         return user;
     }
+
+    public void deleteById(Long id){
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Пользователь с id " + id + " не найден"));
+        userRepository.delete(user);
+    }
 }
