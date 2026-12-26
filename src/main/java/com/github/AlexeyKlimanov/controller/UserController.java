@@ -13,8 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.github.AlexeyKlimanov.dto.UserEvent;
 import com.github.AlexeyKlimanov.dto.UserRequest;
 import com.github.AlexeyKlimanov.dto.UserResponse;
+import com.github.AlexeyKlimanov.service.NotificationProducer;
 import com.github.AlexeyKlimanov.service.UserService;
 
 import jakarta.validation.Valid;
@@ -23,14 +25,18 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/users")
 public class UserController {
     private final UserService userService;
+    private final NotificationProducer producer;
 
-    UserController(UserService userService){
+    UserController(UserService userService, NotificationProducer producer){
         this.userService = userService;
+        this.producer = producer;
     }
 
     @PostMapping
-    public UserResponse create(@Valid @RequestBody UserRequest userRequest){
-        return userService.createUser(userRequest);
+    public UserResponse create(@Valid @RequestBody UserRequest request){
+        UserResponse response = userService.createUser(request);
+        producer.sendUserCreated(new UserEvent(response.id(), response.name(), response.email(), response.age(), response.registeredAt()));
+        return response;
     }
 
     @GetMapping("/{id}")
