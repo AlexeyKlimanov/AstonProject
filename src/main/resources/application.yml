@@ -5,3 +5,5 @@ spring:
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
     properties:
       spring.json.trusted.packages: "com.github.AlexeyKlimanov.*"
+notification:
+  delivery: kafka

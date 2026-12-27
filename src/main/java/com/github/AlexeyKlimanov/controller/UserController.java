@@ -16,7 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.github.AlexeyKlimanov.dto.UserEvent;
 import com.github.AlexeyKlimanov.dto.UserRequest;
 import com.github.AlexeyKlimanov.dto.UserResponse;
-import com.github.AlexeyKlimanov.service.NotificationProducer;
+import com.github.AlexeyKlimanov.notification.NotificationProducer;
+import com.github.AlexeyKlimanov.notification.NotificationSender;
 import com.github.AlexeyKlimanov.service.UserService;
 
 import jakarta.validation.Valid;
@@ -25,17 +26,17 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/users")
 public class UserController {
     private final UserService userService;
-    private final NotificationProducer producer;
+    private final NotificationSender sender;
 
-    UserController(UserService userService, NotificationProducer producer){
+    UserController(UserService userService, NotificationProducer sender){
         this.userService = userService;
-        this.producer = producer;
+        this.sender = sender;
     }
 
     @PostMapping
     public UserResponse create(@Valid @RequestBody UserRequest request){
         UserResponse response = userService.createUser(request);
-        producer.sendUserCreated(new UserEvent(response.id(), response.name(), response.email(), response.age(), response.registeredAt()));
+        sender.sendUserCreated(new UserEvent(response.id(), response.name(), response.email(), response.age(), response.registeredAt()));
         return response;
     }
 
@@ -67,7 +68,7 @@ public class UserController {
     public ResponseEntity<Void> delete(@PathVariable Long id){
         UserResponse response = userService.getById(id);
         userService.deleteById(id);
-        producer.sendUserDeleted(response);
+        sender.sendUserDeleted(response);
         return ResponseEntity.noContent().build();
     }
 }
